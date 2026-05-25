@@ -1,0 +1,92 @@
+[
+  {
+    "id": "pol_001",
+    "titulo": "Sistema de Fichajes Digitales",
+    "contenido": "El sistema de fichajes digitales permite registrar la entrada y salida de empleados mediante tarjeta RFID, aplicación móvil o terminal biométrico. Cada registro queda almacenado con fecha, hora exacta y ubicación del terminal utilizado. El sistema es obligatorio para todos los empleados, incluidos trabajadores remotos.",
+    "categoria": "Sistema"
+  },
+  {
+    "id": "pol_002",
+    "titulo": "Horario Laboral Estándar y Margen de Tolerancia",
+    "contenido": "La jornada laboral estándar es de 8 horas diarias con un descanso de 30 minutos. El horario habitual es de 9:00 a 18:00. Existe un margen de tolerancia de 15 minutos para fichajes de entrada sin penalización. Superar este margen de forma reiterada (más de 3 veces al mes) se considera incumplimiento del horario.",
+    "categoria": "Regulaciones"
+  },
+  {
+    "id": "pol_003",
+    "titulo": "Procedimiento de Corrección de Fichajes Erróneos",
+    "contenido": "Si un empleado olvida fichar o registra un error (fichaje duplicado, hora incorrecta), debe notificar a RRHH en un plazo máximo de 48 horas mediante el formulario digital de incidencias disponible en la intranet. El responsable de área debe validar la corrección antes de que sea procesada. No se admiten correcciones pasadas las 48 horas salvo causa justificada.",
+    "categoria": "Procedimientos"
+  },
+  {
+    "id": "pol_004",
+    "titulo": "Horas Extra: Registro y Compensación",
+    "contenido": "Las horas extra se contabilizan a partir de la 9ª hora de trabajo efectivo en un día o al superar las 40 horas semanales. Pueden compensarse con tiempo libre equivalente dentro de los 4 meses siguientes, o abonarse económicamente al 25% sobre el salario ordinario. En festivos y domingos el recargo es del 50%. El límite legal de horas extra es de 80 horas anuales.",
+    "categoria": "Retribución"
+  },
+  {
+    "id": "pol_005",
+    "titulo": "Teletrabajo y Fichajes Remotos",
+    "contenido": "Los empleados en modalidad de teletrabajo deben fichar desde la aplicación móvil corporativa o el portal web interno. El sistema registra la dirección IP y, opcionalmente, geolocalización. Se recomienda estar conectado a la VPN corporativa durante la jornada. Los registros remotos tienen la misma validez legal que los presenciales.",
+    "categoria": "Teletrabajo"
+  },
+  {
+    "id": "pol_006",
+    "titulo": "Ausencias y Bajas por Enfermedad",
+    "contenido": "Las bajas médicas deben comunicarse al responsable directo antes del inicio de la jornada laboral o en cuanto sea posible. El parte médico oficial debe entregarse a RRHH en las primeras 24 horas desde su emisión. Las ausencias no justificadas se descuentan proporcionalmente del salario mensual. Tres ausencias injustificadas en un trimestre pueden derivar en medidas disciplinarias.",
+    "categoria": "Ausencias"
+  },
+  {
+    "id": "pol_007",
+    "titulo": "Vacaciones Anuales y Solicitud de Permisos",
+    "contenido": "Cada empleado tiene derecho a 23 días laborables de vacaciones anuales retribuidas. Las vacaciones deben solicitarse con al menos 15 días de antelación a través del portal de RRHH. El sistema de fichajes desactiva automáticamente los contadores para el empleado durante su período vacacional aprobado. Permisos especiales (matrimonio, fallecimiento familiar) requieren justificante y no computan como vacaciones.",
+    "categoria": "Vacaciones"
+  },
+  {
+    "id": "pol_008",
+    "titulo": "Registro de Pausas y Descanso para Comer",
+    "contenido": "El descanso para comer tiene una duración mínima de 30 minutos y máxima de 2 horas. El empleado debe fichar la salida al inicio del descanso y la reentrada al finalizar. Las pausas superiores a 2 horas requieren autorización expresa del responsable. Los descansos cortos de menos de 15 minutos (pausas para café) no requieren fichaje pero se descontarán si superan 30 minutos diarios acumulados.",
+    "categoria": "Descansos"
+  },
+  {
+    "id": "pol_009",
+    "titulo": "Sanciones por Incumplimiento del Sistema de Fichajes",
+    "contenido": "El incumplimiento reiterado del sistema de fichajes puede derivar en un régimen sancionador progresivo: primera falta, amonestación verbal; segunda falta, amonestación escrita que pasa al expediente; tercera falta, suspensión de empleo y sueldo de 1 a 3 días; reincidencia grave, posible despido disciplinario. La manipulación o falsificación de fichajes es motivo directo de despido disciplinario.",
+    "categoria": "Disciplinario"
+  },
+  {
+    "id": "pol_010",
+    "titulo": "Marco Legal — Real Decreto-ley 8/2019",
+    "contenido": "El Real Decreto-ley 8/2019 obliga a todas las empresas españolas con trabajadores por cuenta ajena a registrar diariamente la jornada laboral. Los registros deben reflejar el horario de inicio y finalización de cada empleado. Deben conservarse durante al menos 4 años y estar disponibles para la Inspección de Trabajo y la representación legal de los trabajadores. El incumplimiento empresarial conlleva sanciones de hasta 6.250 euros por infracción.",
+    "categoria": "Legal"
+  },
+  {
+    "id": "pol_011",
+    "titulo": "Jornada Reducida por Conciliación Familiar",
+    "contenido": "Los empleados con derecho legal a reducción de jornada (cuidado de hijos menores de 12 años, familiares con discapacidad o dependientes) deben comunicarlo formalmente a RRHH adjuntando la documentación acreditativa. El sistema adaptará automáticamente los umbrales diarios esperados. La reducción de jornada puede ser de un octavo a la mitad de la jornada completa, con la correspondiente reducción proporcional del salario.",
+    "categoria": "Conciliación"
+  },
+  {
+    "id": "pol_012",
+    "titulo": "Turnos Nocturnos, de Fin de Semana y Festivos",
+    "contenido": "Se considera turno nocturno el comprendido entre las 22:00 y las 06:00, con un complemento salarial del 25% sobre el salario base por hora trabajada en ese período. Los turnos realizados en sábado o domingo tienen un complemento del 15% adicional. Los días festivos nacionales, autonómicos o locales trabajados se compensan con un recargo del 75% o con descanso compensatorio a elección del empleado. Todos estos turnos quedan registrados automáticamente en el sistema de fichajes.",
+    "categoria": "Turnos"
+  },
+  {
+    "id": "pol_013",
+    "titulo": "Protección de Datos en el Sistema de Fichajes (RGPD)",
+    "contenido": "Los datos de fichajes son datos personales protegidos por el Reglamento General de Protección de Datos (RGPD). Únicamente pueden acceder a ellos: el propio empleado, su responsable directo y el personal autorizado de RRHH. Los datos se anonimizan para la elaboración de informes estadísticos de productividad. Todo empleado tiene derecho de acceso, rectificación y supresión de sus datos según el artículo 15 del RGPD, ejercitable mediante solicitud a RRHH o al Delegado de Protección de Datos.",
+    "categoria": "Privacidad"
+  },
+  {
+    "id": "pol_014",
+    "titulo": "Informes Mensuales de Jornada",
+    "contenido": "El sistema genera automáticamente un informe mensual de jornada para cada empleado. Este informe incluye: total de horas trabajadas, horas extra acumuladas y pendientes de compensación, número y detalle de ausencias, fichajes irregulares detectados y el balance respecto a la jornada teórica. El informe se envía por correo electrónico al empleado y a su responsable el primer día hábil de cada mes. Los empleados pueden consultar sus registros en tiempo real desde el portal de empleado.",
+    "categoria": "Reportes"
+  },
+  {
+    "id": "pol_015",
+    "titulo": "Responsabilidades del Mando Intermedio en la Gestión de Fichajes",
+    "contenido": "Los mandos intermedios (team leads, supervisores, jefes de departamento) tienen responsabilidad directa en la gestión del sistema de fichajes de su equipo. Sus obligaciones incluyen: revisar semanalmente los registros del equipo, validar o rechazar correcciones de fichajes en un plazo de 24 horas, gestionar incidencias abiertas de más de 2 días de antigüedad, reportar a RRHH cualquier patrón de anomalías sistemáticas, y aprobar o denegar solicitudes de vacaciones en el portal en un máximo de 5 días hábiles.",
+    "categoria": "Gestión"
+  }
+]

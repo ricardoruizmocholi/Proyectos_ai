@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corrector IA | Formateo Avanzado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Tema monocromo oscuro */
+    body, html {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0a0a0a;
+      background-image: radial-gradient(circle at top right, #1a1a1a, #000000);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .marca {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Controles superiores (Selector) */
+    .controles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    select option {
+      background: #121212;
+      color: #ffffff;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 40px 30px;
+    }
+
+    .contenedor {
+      display: flex;
+      gap: 30px;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    /* Efecto Glassmorphism */
+    .columna {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .cabecera-columna {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 5px;
+    }
+
+    textarea, .salida {
+      width: 100%;
+      flex: 1;
+      min-height: 400px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 16px;
+      color: #ffffff;
+      font-size: 15px;
+      line-height: 1.6;
+      outline: none;
+      resize: none;
+      transition: border-color 0.3s ease;
+    }
+
+    textarea:focus {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .salida {
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .fila-botones {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    button.activo {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .estado {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      min-height: 16px;
+    }
+
+    /* SVGs in-line para reemplazar emojis */
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 900px) {
+      .contenedor { flex-direction: column; }
+      header { flex-direction: column; gap: 15px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="marca">IA Formatter</div>
+    <div class="controles">
+      <label for="tipoFormato" style="font-size: 14px; color: rgba(255,255,255,0.7);">Formato:</label>
+      <select id="tipoFormato">
+        <option value="formal">Correo Formal</option>
+        <option value="informal">Texto Informal</option>
+        <option value="linkedin">Post de LinkedIn</option>
+        <option value="twitter">Post de Twitter</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      
+      <div class="columna">
+        <div class="cabecera-columna">Entrada (Dictado)</div>
+        <div class="fila-botones">
+          <button id="botonvoz">
+            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+            <span id="texto-boton-voz">Iniciar dictado</span>
+          </button>
+          <!-- NUEVO BOTÓN DE ENVÍO MANUAL -->
+          <button id="botonEnviar" style="background: rgba(255,255,255,0.25); border-color: #fff;">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Procesar con IA
+          </button>
+        </div>
+        <textarea id="textoEntrada" placeholder="Escribe o dicta tu borrador aquí..."></textarea>
+        <div class="estado" id="estadoizquierda"></div>
+      </div>
+
+      <div class="columna">
+        <div class="cabecera-columna">Resultado Procesado</div>
+        <div class="fila-botones">
+          <button id="botoncopiar">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copiar mensaje
+          </button>
+        </div>
+        <div id="resultado" class="salida"></div>
+        <div class="estado" id="estadoderecha"></div>
+      </div>
+
+    </div>
+  </main>
+
+<script>
+   let areadetexto = document.getElementById("textoEntrada");
+    let divisor = document.getElementById("resultado");
+    let botonvoz = document.getElementById("botonvoz");
+    let botonEnviar = document.getElementById("botonEnviar");
+    let botoncopiar = document.getElementById("botoncopiar");
+    let estadoizquierda = document.getElementById("estadoizquierda");
+    let estadoderecha = document.getElementById("estadoderecha");
+    let selectFormato = document.getElementById("tipoFormato");
+
+    // DEFINICIÓN DE ICONOS (Esto faltaba en tu código)
+    const svgMic = '<svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>';
+    const svgStop = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>';
+
+    const prompts = {
+      formal: `Eres un asistente ejecutivo experto en redacción corporativa. Tu tarea es recibir el siguiente borrador y formatearlo como un correo electrónico altamente profesional y estructurado. \nReglas: \n- Añade un asunto conciso (Subject:).\n- Usa un saludo formal y una despedida corporativa.\n- Separa las ideas en párrafos claros y ordenados. \n- Corrige estrictamente la gramática y ortografía.\n- Mantén toda la información y la intención del texto original.\nTexto a formatear:\n\n`,
+      informal: `Eres un asistente de redacción amigable. Tu tarea es recibir el siguiente borrador y corregirlo para que suene como un mensaje de texto informal, cercano y natural (ideal para WhatsApp o correos internos de equipo). \nReglas:\n- Corrige errores gramaticales y de puntuación.\n- Que no suene robótico ni excesivamente formal.\n- Mantén el vocabulario y las intenciones del usuario original.\nTexto a formatear:\n\n`,
+      linkedin: `Eres un experto en marca personal y copywriting en LinkedIn. Tu tarea es convertir este borrador en un post perfecto para LinkedIn.\nReglas:\n- Inicia con una frase 'gancho' atractiva.\n- Divide el texto en párrafos cortos (1 o 2 frases máximo) para facilitar la lectura en móvil.\n- Mantén un tono profesional, inspirador y de liderazgo.\n- Termina con una llamada a la acción (pregunta al lector) y añade 3 o 4 hashtags relevantes al final.\nTexto a formatear:\n\n`,
+      twitter: `Eres un experto Community Manager. Tu tarea es convertir este borrador en una publicación ideal para Twitter (X).\nReglas:\n- Resume y condensa la idea para que sea directa y contundente.\n- Si el texto es largo, estructúralo como un hilo (usando [1/x], [2/x], etc.).\n- Si es corto, mantenlo por debajo de 280 caracteres.\n- Usa frases de impacto y añade 2 o 3 hashtags estratégicos al final.\nTexto a formatear:\n\n`
+    };
+
+    let peticionActiva = false;
+    let abortController = null;
+
+    async function enviarTexto() {
+      const texto = areadetexto.value.trim();
+      const tipo  = selectFormato.value;
+      if (!texto) { estadoizquierda.textContent = 'Escribe o dicta algo primero'; return; }
+      if (peticionActiva) return;
+
+      peticionActiva = true;
+      botonEnviar.disabled = true;
+      estadoizquierda.textContent = 'IA trabajando...';
+      divisor.textContent = '';
+      estadoderecha.textContent = '';
+      abortController = new AbortController();
+
+      const promptSistema = prompts[tipo] || 'Formatea correctamente el siguiente texto:\n\n';
+
+      try {
+        const res = await fetch('../proxy_corrector.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'llama3.2', prompt: promptSistema + texto, stream: true }),
+          signal: abortController.signal
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Error HTTP ' + res.status);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split('\n');
+          buf = lines.pop();
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            let obj;
+            try { obj = JSON.parse(line); } catch (e) { continue; }
+            if (obj.error) throw new Error(obj.error);
+            if (obj.response) divisor.textContent += obj.response;
+          }
+        }
+
+        estadoizquierda.textContent = 'Procesado correctamente';
+        estadoderecha.textContent = 'Listo';
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          divisor.textContent = 'Error: ' + (e.message || 'No se pudo conectar con Ollama.');
+          estadoizquierda.textContent = 'Error de red';
+        } else {
+          estadoizquierda.textContent = 'Cancelado';
+        }
+      } finally {
+        peticionActiva = false;
+        botonEnviar.disabled = false;
+        abortController = null;
+      }
+    }
+
+    // Botón manual de envío
+    botonEnviar.onclick = enviarTexto;
+
+    // Copiar al portapapeles
+    botoncopiar.onclick = function () {
+      let texto = divisor.textContent.trim();
+      if (!texto) return;
+      navigator.clipboard.writeText(texto).then(() => {
+        estadoderecha.textContent = "¡Copiado!";
+        setTimeout(() => estadoderecha.textContent = "Listo", 2000);
+      });
+    };
+
+    // LÓGICA DE DICTADO SIN LÍMITES
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
+    if (SpeechRecognition) {
+      let reconocimiento = new SpeechRecognition();
+      let grabando = false;
+      let textoAcumulado = ""; // Para guardar lo que ya se confirmó
+
+      reconocimiento.lang = "es-ES";
+      reconocimiento.continuous = true; // Intenta que no pare, aunque el navegador suele ignorarlo
+      reconocimiento.interimResults = true;
+
+      reconocimiento.onresult = function(evento) {
+        let textoProvisional = "";
+        for (let i = evento.resultIndex; i < evento.results.length; i++) {
+          if (evento.results[i].isFinal) {
+            textoAcumulado += evento.results[i][0].transcript + " ";
+          } else {
+            textoProvisional += evento.results[i][0].transcript;
+          }
+        }
+        // Mostramos el texto acumulado firme + lo que estás diciendo ahora
+        areadetexto.value = textoAcumulado + textoProvisional;
+        estadoizquierda.textContent = "Escuchando... (Modo infinito activo)";
+      };
+
+      reconocimiento.onend = function() {
+        // TRUCO CLAVE: Si el navegador lo para pero "grabando" sigue siendo true, reiniciamos[cite: 10]
+        if (grabando) {
+          console.log("Reinicio automático de seguridad del micrófono...");
+          reconocimiento.start(); 
+        } else {
+          estadoizquierda.textContent = "Dictado detenido por el usuario";
+        }
+      };
+
+      reconocimiento.onerror = (event) => {
+        // Si hay error de red o micro, intentamos recuperar si seguimos en modo "grabando"[cite: 10]
+        if (event.error === 'network') {
+            estadoizquierda.textContent = "Error de red, reintentando...";
+        }
+        console.error("Error Speech:", event.error);
+      };
+
+      botonvoz.onclick = function() {
+        if (!grabando) {
+          grabando = true;
+          textoAcumulado = areadetexto.value ? areadetexto.value + " " : ""; // No borrar si ya había texto[cite: 10]
+          botonvoz.classList.add("activo");
+          botonvoz.innerHTML = svgStop + '<span>Detener dictado</span>';
+          estadoizquierda.textContent = "Micrófono abierto...";
+          reconocimiento.start();
+        } else {
+          grabando = false; // Esto evitará que onend lo reinicie[cite: 10]
+          reconocimiento.stop();
+          botonvoz.classList.remove("activo");
+          botonvoz.innerHTML = svgMic + '<span>Iniciar dictado</span>';
+        }
+      };
+    } else {
+      botonvoz.disabled = true;
+      estadoizquierda.textContent = "Navegador no compatible";
+    }
+  </script>
+</body>
+</html>
